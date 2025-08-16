@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight">Build a Peaceful Community Tank</h1>
+      <p class="mt-4 text-lg opacity-80">The Fish Compatibility System checks species, tank size, pH, temperature, and temperament—then scores how well your fish will get along.</p>
+      <div class="mt-6 flex gap-3">
+        <a href="/tool" class="px-5 py-3 rounded-2xl bg-primary text-white shadow-soft">Try the Tool</a>
+        {% if not current_user.is_authenticated %}
+        <a href="/login" class="px-5 py-3 rounded-2xl border border-slate-300 dark:border-slate-700">Login with Google</a>
+        {% endif %}
+      </div>
+      <ul class="mt-8 space-y-3">
+        <li>✅ Curated species data</li>
+        <li>✅ Smart compatibility scoring (0–100)</li>
+        <li>✅ Clear suggestions to fix conflicts</li>
+      </ul>
+    </div>
+    <div class="relative">
+      <div class="rounded-2xl shadow-soft p-4 glass">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=1200&auto=format&fit=crop" alt="aquarium" class="rounded-xl">
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

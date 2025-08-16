@@ -1,0 +1,73 @@
+{% set app_name = (config.get('APP_NAME') or 'Fish Compatibility System') %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or app_name }}</title>
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#00BFA6' }, /* teal-ish Jeton-esque */
+            ink: '#0f172a'
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(2, 12, 27, 0.15)',
+          },
+          borderRadius: {
+            '2xl': '1.25rem'
+          }
+        }
+      }
+    }
+    </script>
+    <!-- HTMX + Alpine -->
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="icon" href="/static/img/fish.svg">
+    <style>
+      .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.6); }
+      .dark .glass { background: rgba(15,23,42,0.5); }
+    </style>
+</head>
+<body x-data="{dark: localStorage.getItem('dark')==='1'}" :class="{'dark': dark}" class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100">
+    <div class="min-h-screen flex flex-col">
+      <!-- Navbar -->
+      <nav class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/70 glass shadow-soft">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+          <a href="/" class="flex items-center gap-2">
+            <img src="/static/img/fish.svg" class="w-8 h-8" alt="logo">
+            <span class="font-semibold tracking-tight">{{ app_name }}</span>
+          </a>
+          <div class="flex items-center gap-3">
+            <a href="/tool" class="hidden sm:inline-block px-4 py-2 rounded-2xl bg-primary text-white hover:opacity-90 transition">Open Tool</a>
+            {% if current_user.is_authenticated %}
+                <span class="text-sm opacity-80 hidden sm:inline">Hi, {{ current_user.name.split(' ')[0] }}</span>
+                <a href="/logout" class="px-3 py-2 rounded-2xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Logout</a>
+            {% else %}
+                <a href="/login" class="px-3 py-2 rounded-2xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Login with Google</a>
+            {% endif %}
+            <button @click="dark=!dark; localStorage.setItem('dark', dark? '1':'0')" class="px-3 py-2 rounded-2xl border border-slate-300 dark:border-slate-700">
+              <span x-show="!dark">🌙</span>
+              <span x-show="dark">☀️</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main -->
+      <main class="flex-1">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="py-6 text-center opacity-70 text-sm">
+        Built with ❤️ for fishkeepers.
+      </footer>
+    </div>
+</body>
+</html>
