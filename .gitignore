@@ -1,6 +1,7 @@
 # Environment and secrets
 .env
-*.json
+# Ignore JSON secrets, but not fish data
+client_secret*.json
 
 # Python
 __pycache__/
