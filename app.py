@@ -28,7 +28,9 @@ login_manager.init_app(app)
 # If unauthorized, send to Google login
 @login_manager.unauthorized_handler
 def unauthorized():
-    return redirect(url_for("login"))
+
+# Always send unauthorized users to Google login
+return redirect(url_for("login_google", next=request.endpoint))
 
 # --- OAuth (Google) ---
 oauth = OAuth(app)
